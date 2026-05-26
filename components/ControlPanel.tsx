@@ -1,47 +1,39 @@
 'use client';
 
 import { useState } from 'react';
-import { Sliders, X, Monitor, Layers, Maximize2, Tv, Sparkles, Film, Eye, Compass, Sun, Car, Shield, Zap, Sparkle, Target, Award, Heart } from 'lucide-react';
+import { Sliders, X, Monitor, Layers, Maximize2, Tv, Sparkles, Film, Award, Link2, Zap, Award as GoldIcon } from 'lucide-react';
 
 interface ControlPanelProps {
   currentScreen: string;
   setScreenType: (type: string) => void;
   seatLabel: string;
-  isDefaultView: boolean;
+  viewMode: 'overview' | 'seated' | 'topCenter';
   onSelectBestSeat: () => void;
+  videoUrl: string;
+  setVideoUrl: (url: string) => void;
 }
 
 const CINEMATIC_PROFILES = [
-  { name: 'Standard / 2D', icon: Monitor, desc: 'Flat reference production view.' },
-  { name: '3D', icon: Layers, desc: 'Stereoscopic projection profile alignment.' },
-  { name: 'IMAX', icon: Maximize2, desc: 'Massive vertical field signature aspect scale geometry.' },
-  { name: 'Dolby Cinema', icon: Tv, desc: 'Vibrant wide contrast ratio ambient wall glow.' },
-  { name: '4DX', icon: Sparkles, desc: 'Environmental physical synchronization rig.' },
-  { name: 'ScreenX', icon: Film, desc: '270-degree triple-wall multi-projection panorama wrap.' },
-  { name: 'MX4D', icon: Zap, desc: 'Integrated interactive structure vibration rumble filters.' },
-  { name: 'Laser Projection Screen', icon: Target, desc: 'Crisp dynamic high-contrast green laser illumination.' },
-  { name: 'Recliner / Luxury Screen', icon: Heart, desc: 'Ultra-wide spacious leather relaxation seating layout.' },
-  { name: 'VIP / Premium Lounge Screen', icon: Shield, desc: 'Exclusive minimal-capacity corporate row grid.' },
-  { name: 'Open Air Theater', icon: Sun, desc: 'Outdoor amphitheater format with low directional fill.' },
-  { name: 'Drive-In Theater', icon: Car, desc: 'Vehicular parking alignment simulation nodes.' },
-  { name: 'RPX (Regal Premium Experience)', icon: CrownIcon, desc: 'Giant custom format tracking and sound profile modifications.' },
-  { name: 'XD Screen (Extreme Digital Cinema)', icon: Compass, desc: 'Wall-to-wall giant digital silver matrix architecture.' },
-  { name: 'BigD Screen', icon: Sparkle, desc: 'Extraordinarily large specialized luxury stadium scale.' },
-  { name: 'D-BOX Motion Seats', icon: ActivityIcon, desc: 'In-seat responsive motion vectors linked to camera frames.' },
-  { name: 'ICE Immersive Screen', icon: Eye, desc: 'Side visual panels illuminating ambient contextual rays.' },
-  { name: 'Gold Class Cinema', icon: Award, desc: 'First-class spacious rows with distinctive gold accentuation.' },
-  { name: 'Luxe Screen', icon: Award, desc: 'Premium materials upgrade processing parameters.' },
-  { name: 'Kids Screen / Family Screen', icon: Heart, desc: 'Bright, high-visibility playful auditorium conditions.' }
+  { name: 'Standard / 2D', icon: Monitor, desc: 'Flat reference production view layout configuration.' },
+  { name: '3D', icon: Layers, desc: 'Stereoscopic format with split wing block corridors.' },
+  { name: '4DX', icon: Sparkles, desc: 'Environmental synchronization motion base layout.' },
+  { name: '4PXL', icon: Zap, desc: 'Extra legroom sections with back recliner rows.' },
+  { name: 'Dolby Cinema', icon: Tv, desc: 'Dolby Atmos premium split dual wide core layout.' },
+  { name: 'GOLD', icon: GoldIcon, desc: 'Luxury twin-sleeper spacious modular arrangement.' },
+  { name: 'IMAX', icon: Maximize2, desc: 'Vertical screen scale layout with picture perfect center.' },
+  { name: 'LASER', icon: Monitor, desc: 'Expanded width blueprint setup with side exit corridors.' },
+  { name: 'ScreenX', icon: Film, desc: 'Wrap-around multi-wall wide layout configuration.' }
 ];
 
-function CrownIcon(props: any) {
-  return <svg {...props} xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/></svg>;
-}
-function ActivityIcon(props: any) {
-  return <svg {...props} xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>;
-}
-
-export default function ControlPanel({ currentScreen, setScreenType, seatLabel, isDefaultView, onSelectBestSeat }: ControlPanelProps) {
+export default function ControlPanel({ 
+  currentScreen, 
+  setScreenType, 
+  seatLabel, 
+  viewMode, 
+  onSelectBestSeat,
+  videoUrl,
+  setVideoUrl
+}: ControlPanelProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -61,7 +53,21 @@ export default function ControlPanel({ currentScreen, setScreenType, seatLabel, 
         <div className="flex flex-col gap-5 mt-16 overflow-y-auto pr-1 h-full scrollbar-thin scrollbar-thumb-neutral-900 scrollbar-track-transparent">
           <div>
             <h2 className="text-lg font-bold tracking-wide text-blue-400 font-mono">Cinema Seat Engine</h2>
-            <p className="text-xs text-neutral-400 mt-1">Explore scale profiles over all 20 major layout configs.</p>
+            <p className="text-xs text-neutral-400 mt-1">Adaptive matrix configuration nodes active.</p>
+          </div>
+
+          <div className="bg-neutral-900/40 border border-neutral-800 rounded-xl p-3.5 flex flex-col gap-2">
+            <span className="text-[10px] uppercase font-bold text-neutral-400 tracking-wider flex items-center gap-1.5 font-mono">
+              <Link2 size={11} className="text-blue-400" />
+              Custom Video Stream URL
+            </span>
+            <input
+              type="text"
+              placeholder="Paste direct .mp4 link here..."
+              value={videoUrl}
+              onChange={(e) => setVideoUrl(e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-800 focus:border-blue-500 rounded-lg p-2.5 text-xs font-mono text-neutral-200 placeholder-neutral-600 outline-none transition-all"
+            />
           </div>
 
           <button
@@ -69,7 +75,7 @@ export default function ControlPanel({ currentScreen, setScreenType, seatLabel, 
               onSelectBestSeat();
               setIsOpen(false);
             }}
-            className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-amber-500 hover:bg-amber-400 text-neutral-950 rounded-xl font-bold font-mono text-xs tracking-wider transition-all shadow-lg shadow-amber-500/10 hover:scale-[1.02] active:scale-[0.98]"
+            className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-amber-500 hover:bg-amber-400 text-neutral-950 rounded-xl font-bold font-mono text-xs tracking-wider transition-all shadow-lg hover:scale-[1.02] active:scale-[0.98]"
           >
             <Award size={15} />
             <span>BOOK BEST SEATING SPOT</span>
@@ -80,12 +86,12 @@ export default function ControlPanel({ currentScreen, setScreenType, seatLabel, 
               Active Seating Viewport
             </span>
             <div className="font-semibold text-sm text-cyan-400 font-mono flex items-center gap-1.5">
-              {isDefaultView ? "🗺️ MAIN_OVERVIEW" : `💺 ${seatLabel}`}
+              {viewMode === 'overview' && "🗺️ MAIN_OVERVIEW"}
+              {viewMode === 'topCenter' && "🛸 BALCONY_BIRDSEYE"}
+              {viewMode === 'seated' && "💺 PROFILE_SEATED_VIEW"}
             </div>
-            <p className="text-[11px] text-neutral-400 mt-1.5 leading-relaxed">
-              {isDefaultView 
-                ? "Looking down from the back aisle entrance. Choose any seating node directly inside the frame grid to sit down." 
-                : "Seated look mode active. Click and hold down left-mouse button to freely turn your head direction."}
+            <p className="text-[11px] text-neutral-400 mt-1.5 leading-relaxed font-mono text-[10px]">
+              {seatLabel}
             </p>
           </div>
 
@@ -93,7 +99,7 @@ export default function ControlPanel({ currentScreen, setScreenType, seatLabel, 
 
           <div className="flex flex-col gap-2">
             <span className="text-[10px] uppercase font-bold text-neutral-500 tracking-widest block mb-2">
-              Auditorium Formats ({CINEMATIC_PROFILES.length})
+              Auditorium Formats
             </span>
             
             {CINEMATIC_PROFILES.map((option) => {
@@ -106,11 +112,11 @@ export default function ControlPanel({ currentScreen, setScreenType, seatLabel, 
                   onClick={() => setScreenType(option.name)}
                   className={`flex items-start gap-3.5 p-3 rounded-xl border text-left transition-all duration-150 ${
                     isSelected
-                      ? 'bg-blue-600/10 border-blue-400 text-blue-300 shadow-md'
+                      ? 'bg-purple-600/10 border-purple-400 text-purple-300 shadow-md'
                       : 'bg-neutral-900/30 border-transparent hover:bg-neutral-900/70 text-neutral-400 hover:text-neutral-200'
                   }`}
                 >
-                  <div className={`p-2 rounded-lg mt-0.5 ${isSelected ? 'bg-blue-500 text-black' : 'bg-neutral-800 text-neutral-400'}`}>
+                  <div className={`p-2 rounded-lg mt-0.5 ${isSelected ? 'bg-purple-500 text-black' : 'bg-neutral-800 text-neutral-400'}`}>
                     <IconComponent size={14} />
                   </div>
                   <div>
@@ -124,7 +130,7 @@ export default function ControlPanel({ currentScreen, setScreenType, seatLabel, 
         </div>
 
         <div className="text-[10px] text-neutral-500 bg-neutral-900/20 border border-neutral-900/60 p-2.5 rounded-xl text-center font-mono mt-4">
-          SYSTEM_ENGINE // 20_PROFILES_OPERATIONAL
+          SYSTEM_ENGINE // SCREEN_LAYOUTS_COMPLETE_OK
         </div>
       </div>
     </>
